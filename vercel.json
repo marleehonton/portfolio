@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/resume", "destination": "/index.html" },
+    { "source": "/work/spin-win", "destination": "/index.html" },
+    { "source": "/work/points-recovery", "destination": "/index.html" },
+    { "source": "/work/digital-menu", "destination": "/index.html" },
+    { "source": "/work/narrative-box", "destination": "/index.html" }
+  ]
+}
