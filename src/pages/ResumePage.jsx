@@ -46,8 +46,6 @@ const personSchema = {
   name: "Marlee Delia Honton",
   alternateName: "Marlee Honton",
   url: "https://marleehonton.com",
-  email: "marleedelia@gmail.com",
-  telephone: "+1-315-427-7682",
   jobTitle: "Lead Product Designer",
   description:
     "Lead Product Designer specializing in human-centered design, gamification, and data-informed product strategy.",
@@ -124,7 +122,7 @@ function ResumePage() {
     const previousContent = meta.getAttribute("content") || "";
     meta.setAttribute(
       "content",
-      "Resume for Marlee Honton — Lead Product Designer with experience at Fetch Rewards, EAT Club, and Shine On Collective."
+      "Resume for Marlee Honton - Lead Product Designer with experience at Fetch Rewards, EAT Club, and Shine On Collective."
     );
     return () => {
       document.title = previousTitle;
@@ -143,33 +141,19 @@ function ResumePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(resumeStructuredData) }}
       />
 
-      <article className="resume-page mx-auto max-w-3xl pb-20 pt-10 md:pt-14 print:max-w-none print:pb-0 print:pt-0">
-        <header className="border-b border-black/10 pb-8 print:border-black print:pb-4">
+      <article className="resume-page page-shell max-w-3xl print:max-w-none print:pb-0 print:pt-0">
+        <header className="page-header print:border-black print:pb-4">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h1 className="text-[2rem] font-semibold leading-tight tracking-[-0.02em] text-[#111111] print:text-[18pt]">
+              <h1 className="text-[2rem] font-semibold leading-tight tracking-[-0.03em] text-ink print:text-[18pt]">
                 Marlee Honton
               </h1>
-              <p className="font-inter mt-2 text-[15px] text-[#424245] print:text-[11pt] print:text-black">
+              <p className="mt-2 text-[15px] text-muted print:text-[11pt] print:text-black">
                 <a
                   href="https://marleehonton.com"
-                  className="underline decoration-black/20 underline-offset-2 print:text-black print:no-underline"
+                  className="underline decoration-ink/20 underline-offset-2 print:text-black print:no-underline"
                 >
                   marleehonton.com
-                </a>
-                <span className="mx-2 text-black/30 print:text-black">·</span>
-                <a
-                  href="mailto:marleedelia@gmail.com"
-                  className="underline decoration-black/20 underline-offset-2 print:text-black print:no-underline"
-                >
-                  marleedelia@gmail.com
-                </a>
-                <span className="mx-2 text-black/30 print:text-black">·</span>
-                <a
-                  href="tel:+13154277682"
-                  className="underline decoration-black/20 underline-offset-2 print:text-black print:no-underline"
-                >
-                  (315) 427-7682
                 </a>
               </p>
             </div>
@@ -177,29 +161,29 @@ function ResumePage() {
               href={resumePdfUrl()}
               download={RESUME_PDF_FILE}
               onClick={downloadResumePdf}
-              className="resume-download-btn font-inter print:hidden"
+              className="resume-download-btn"
             >
               Download PDF
             </a>
           </div>
         </header>
 
-        <section id="experience" className="border-b border-black/10 py-10 print:border-black print:py-4">
-          <h2 className="text-[22px] font-semibold leading-tight tracking-[-0.02em] text-[#111111] print:text-[13pt] print:text-black md:text-[30px]">
+        <section id="experience" className="border-b border-ink/10 py-10 print:border-black print:py-4">
+          <h2 className="text-[1.75rem] font-semibold leading-tight tracking-[-0.03em] text-ink print:text-[13pt] print:text-black md:text-[1.875rem]">
             Experience
           </h2>
 
           <div className="mt-8 space-y-10 print:mt-4 print:space-y-5">
             <section aria-labelledby="job-fetch">
               <header className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-4">
-                <h3 id="job-fetch" className="font-fraunces-soft text-[17px] font-semibold text-[#1d1d1f] print:text-[11pt] print:text-black">
+                <h3 id="job-fetch" className="font-serif text-[17px] font-semibold text-ink print:text-[11pt] print:text-black">
                   Lead Product Designer
                 </h3>
-                <p className="font-inter text-[13px] font-medium uppercase tracking-[0.06em] text-[#6e6e73] print:text-[9pt] print:text-black">
+                <p className="text-[13px] font-medium uppercase tracking-[0.06em] text-muted print:text-[9pt] print:text-black">
                   Fetch Rewards · April 2021 – Present
                 </p>
               </header>
-              <ul className="font-inter mt-4 list-disc space-y-2 pl-5 text-[16px] leading-relaxed text-[#333333] print:mt-2 print:text-[11pt] print:text-black print:leading-snug">
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-body print:mt-2 print:text-[11pt] print:text-black print:leading-snug">
                 <li>
                   Champion human-centered design within an agile environment, utilizing quantitative data
                   and qualitative research to pivot strategies for core revenue-driving features, including
@@ -225,14 +209,14 @@ function ResumePage() {
 
             <section aria-labelledby="job-eatclub">
               <header className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-4">
-                <h3 id="job-eatclub" className="font-fraunces-soft text-[17px] font-semibold text-[#1d1d1f] print:text-[11pt] print:text-black">
+                <h3 id="job-eatclub" className="font-serif text-[17px] font-semibold text-ink print:text-[11pt] print:text-black">
                   Product Designer
                 </h3>
-                <p className="font-inter text-[13px] font-medium uppercase tracking-[0.06em] text-[#6e6e73] print:text-[9pt] print:text-black">
+                <p className="text-[13px] font-medium uppercase tracking-[0.06em] text-muted print:text-[9pt] print:text-black">
                   EAT Club · January 2019 – April 2021
                 </p>
               </header>
-              <ul className="font-inter mt-4 list-disc space-y-2 pl-5 text-[16px] leading-relaxed text-[#333333] print:mt-2 print:text-[11pt] print:text-black print:leading-snug">
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-body print:mt-2 print:text-[11pt] print:text-black print:leading-snug">
                 <li>
                   Implemented strategic solutions and human-centered design resulting in retention of three
                   Fortune 500 company clients that brought in over $15M in yearly revenue.
@@ -256,14 +240,14 @@ function ResumePage() {
 
             <section aria-labelledby="job-shine">
               <header className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-4">
-                <h3 id="job-shine" className="font-fraunces-soft text-[17px] font-semibold text-[#1d1d1f] print:text-[11pt] print:text-black">
+                <h3 id="job-shine" className="font-serif text-[17px] font-semibold text-ink print:text-[11pt] print:text-black">
                   Creative Director
                 </h3>
-                <p className="font-inter text-[13px] font-medium uppercase tracking-[0.06em] text-[#6e6e73] print:text-[9pt] print:text-black">
+                <p className="text-[13px] font-medium uppercase tracking-[0.06em] text-muted print:text-[9pt] print:text-black">
                   Shine On Collective · December 2015 – Present
                 </p>
               </header>
-              <ul className="font-inter mt-4 list-disc space-y-2 pl-5 text-[16px] leading-relaxed text-[#333333] print:mt-2 print:text-[11pt] print:text-black print:leading-snug">
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-body print:mt-2 print:text-[11pt] print:text-black print:leading-snug">
                 <li>
                   Created an award-winning physical at-home game and immersive experience from start to
                   finish in three months.
@@ -281,56 +265,39 @@ function ResumePage() {
           </div>
         </section>
 
-        <section id="skills" className="border-b border-black/10 py-10 print:border-black print:py-4">
-          <h2 className="text-[22px] font-semibold leading-tight tracking-[-0.02em] text-[#111111] print:text-[13pt] print:text-black md:text-[30px]">
+        <section id="skills" className="border-b border-ink/10 py-10 print:border-black print:py-4">
+          <h2 className="text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] text-ink print:text-[13pt] print:text-black md:text-[1.875rem]">
             Skills
           </h2>
-          <ul className="font-inter mt-6 grid list-none gap-2 text-[16px] leading-snug text-[#333333] sm:grid-cols-2 print:mt-3 print:columns-2 print:text-[11pt] print:text-black">
-            <li className="relative pl-4 before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#333333] print:before:bg-black">
-              Product strategy
-            </li>
-            <li className="relative pl-4 before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#333333] print:before:bg-black">
-              Systems thinking
-            </li>
-            <li className="relative pl-4 before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#333333] print:before:bg-black">
-              Behavioral design
-            </li>
-            <li className="relative pl-4 before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#333333] print:before:bg-black">
-              Gamification
-            </li>
-            <li className="relative pl-4 before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#333333] print:before:bg-black">
-              Narrative design
-            </li>
-            <li className="relative pl-4 before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#333333] print:before:bg-black">
-              Cross-functional collaboration
-            </li>
-            <li className="relative pl-4 before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#333333] print:before:bg-black">
-              Design mentorship
-            </li>
-            <li className="relative pl-4 before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#333333] print:before:bg-black">
-              Agile &amp; lean methodologies
-            </li>
-            <li className="relative pl-4 before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#333333] print:before:bg-black">
-              Data-informed design
-            </li>
-            <li className="relative pl-4 before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#333333] print:before:bg-black">
-              Service blueprinting
-            </li>
-            <li className="relative pl-4 before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#333333] print:before:bg-black">
-              Rapid prototyping
-            </li>
-            <li className="relative pl-4 before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#333333] print:before:bg-black">
-              Vibe coding
-            </li>
-            <li className="relative pl-4 before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#333333] print:before:bg-black">
-              Game design
-            </li>
+          <ul className="mt-6 grid list-none gap-2 text-base leading-snug text-body sm:grid-cols-2 print:mt-3 print:columns-2 print:text-[11pt] print:text-black">
+            {[
+              "Product strategy",
+              "Systems thinking",
+              "Behavioral design",
+              "Gamification",
+              "Narrative design",
+              "Cross-functional collaboration",
+              "Design mentorship",
+              "Agile & lean methodologies",
+              "Data-informed design",
+              "Service blueprinting",
+              "Rapid prototyping",
+              "Vibe coding",
+              "Game design"
+            ].map((skill) => (
+              <li
+                key={skill}
+                className="relative pl-4 before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-body print:before:bg-black"
+              >
+                {skill}
+              </li>
+            ))}
           </ul>
 
-          <h3 className="font-fraunces-soft mt-10 text-[18px] font-semibold tracking-[-0.02em] text-[#111111] print:mt-6 print:text-[12pt] print:text-black">
+          <h3 className="mt-10 font-serif text-lg font-semibold tracking-[-0.02em] text-ink print:mt-6 print:text-[12pt] print:text-black">
             Tools
           </h3>
-          <ul className="font-inter mt-4 flex list-none flex-wrap gap-x-4 gap-y-2 text-[16px] text-[#333333] print:mt-2 print:text-[11pt] print:text-black">
+          <ul className="mt-4 flex list-none flex-wrap gap-x-4 gap-y-2 text-base text-body print:mt-2 print:text-[11pt] print:text-black">
             {[
               "Figma",
               "FigJam",
@@ -352,26 +319,26 @@ function ResumePage() {
         </section>
 
         <section id="education" className="py-10 print:py-4">
-          <h2 className="text-[22px] font-semibold leading-tight tracking-[-0.02em] text-[#111111] print:text-[13pt] print:text-black md:text-[30px]">
+          <h2 className="text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] text-ink print:text-[13pt] print:text-black md:text-[1.875rem]">
             Education
           </h2>
-          <div className="font-inter mt-6 space-y-8 text-[16px] leading-relaxed text-[#333333] print:mt-3 print:space-y-4 print:text-[11pt] print:text-black">
+          <div className="mt-6 space-y-8 text-base leading-relaxed text-body print:mt-3 print:space-y-4 print:text-[11pt] print:text-black">
             <section aria-labelledby="edu-neu">
-              <h3 id="edu-neu" className="font-fraunces-soft text-[17px] font-semibold text-[#1d1d1f] print:text-[11pt] print:text-black">
+              <h3 id="edu-neu" className="font-serif text-[17px] font-semibold text-ink print:text-[11pt] print:text-black">
                 Northeastern University
               </h3>
-              <p className="mt-1 text-[15px] text-[#424245] print:text-[11pt] print:text-black">
+              <p className="mt-1 text-[15px] text-muted print:text-[11pt] print:text-black">
                 Boston, MA
               </p>
-              <p className="mt-2 font-medium text-[#1d1d1f] print:text-black">
+              <p className="mt-2 font-medium text-ink print:text-black">
                 Bachelor of Arts, Theatre · May 2012 · Magna cum laude
               </p>
             </section>
             <section aria-labelledby="edu-designlab">
-              <h3 id="edu-designlab" className="font-fraunces-soft text-[17px] font-semibold text-[#1d1d1f] print:text-[11pt] print:text-black">
-                DesignLab — UX Academy
+              <h3 id="edu-designlab" className="font-serif text-[17px] font-semibold text-ink print:text-[11pt] print:text-black">
+                DesignLab - UX Academy
               </h3>
-              <p className="mt-2 text-[15px] text-[#424245] print:text-[11pt] print:text-black">
+              <p className="mt-2 text-[15px] text-muted print:text-[11pt] print:text-black">
                 March 2019
               </p>
             </section>

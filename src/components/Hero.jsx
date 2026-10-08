@@ -1,21 +1,35 @@
+import { Link } from "react-router-dom";
+import { Badge, BodyText, DisplayText, Panel } from "../design-system";
+import ScrollReveal from "./ScrollReveal";
+
 function Hero() {
   return (
-    <section className="pb-20 pt-16 md:pb-28 md:pt-24">
-      <div className="max-w-4xl">
-        <p className="mb-8 inline-flex rounded-full border border-black/10 bg-white px-4 py-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#6e6e73]">
-          Lead Product Designer
-        </p>
-        <h1 className="text-balance text-[46px] font-semibold leading-[1.02] tracking-[-0.02em] text-[#111111] md:text-[72px] lg:text-[86px]">
-          Creating experiences that solve problems, engage people & tell stories.
-        </h1>
-        <p className="font-fraunces-soft mt-9 inline-flex items-center gap-3 text-[20px] leading-none tracking-[-0.01em] text-[#424245]">
-          <span className="font-bold text-[#1d1d1f]">7+ Years</span>
-          <span className="inline-flex h-[0.9em] items-center text-[#8d8d92]">|</span>
-          <span>
-            currently @ <span className="font-bold text-[#1d1d1f]">Fetch Rewards</span>
-          </span>
-        </p>
-      </div>
+    <section className="pb-5 pt-8 md:pt-10">
+      <ScrollReveal className="hero-grid">
+        <Panel className="hero-panel">
+          <div className="flex flex-col gap-8">
+            <Badge>10+ years experience</Badge>
+            <DisplayText>Product Design Leader</DisplayText>
+            <div className="flex flex-col gap-4">
+              <BodyText>
+                Using AI, strong visual craft, and strategic product thinking to turn ambiguous problems
+                into clear, intuitive experiences.
+              </BodyText>
+              <Link to="/leadership" className="text-link text-body w-fit">
+                My leadership strategy
+              </Link>
+            </div>
+          </div>
+        </Panel>
+
+        <Panel className="hero-photo-panel">
+          <img
+            src="/images/hero-marlee.png"
+            alt="Illustration of Marlee smiling with ponytail"
+            className="hero-photo"
+          />
+        </Panel>
+      </ScrollReveal>
     </section>
   );
 }

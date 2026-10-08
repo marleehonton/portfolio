@@ -1,82 +1,102 @@
 import { useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
+import { SectionRule } from "../design-system";
+import MailLink from "./MailLink";
 
 const navLinks = [
-  { label: "Work", href: "/#work" },
-  { label: "About", href: "/about" },
-  { label: "Resume", href: "/resume" }
+  { label: "Work", to: "/#work", end: false },
+  { label: "About", to: "/about", end: false },
+  { label: "Resume", to: "/resume", end: false }
 ];
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const { pathname } = useLocation();
+  const workIsCurrent = pathname === "/";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-black/10 bg-[#f6f2eb]/80 backdrop-blur-xl print:hidden">
-      <nav className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6 md:items-baseline md:px-10 md:py-7">
-        <a
-          href="/"
-          className="font-fraunces-soft text-[23px] font-medium leading-none tracking-[-0.02em] text-[#C04F36] transition-opacity hover:opacity-80 md:text-[24px]"
-        >
+    <header className="site-header">
+      <nav className="site-header-inner" aria-label="Primary">
+        <NavLink to="/" className="site-logo" onClick={() => setIsOpen(false)}>
           Marlee Honton
-        </a>
+        </NavLink>
 
-        <button
-          type="button"
-          className="-m-2 inline-flex items-center justify-center rounded-md p-2.5 text-[#1d1d1f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C04F36] md:hidden"
-          aria-label="Toggle menu"
-          aria-expanded={isOpen}
-          onClick={() => setIsOpen((current) => !current)}
-        >
-          <span className="sr-only">Menu</span>
-          <span className="relative block h-[18px] w-[22px]">
-            <span
-              className={`absolute left-0 top-0 h-[2px] w-[22px] bg-[#1d1d1f] transition ${
-                isOpen ? "translate-y-[8px] rotate-45" : ""
-              }`}
-            />
-            <span
-              className={`absolute left-0 top-[8px] h-[2px] w-[22px] bg-[#1d1d1f] transition ${
-                isOpen ? "opacity-0" : "opacity-100"
-              }`}
-            />
-            <span
-              className={`absolute left-0 top-[16px] h-[2px] w-[22px] bg-[#1d1d1f] transition ${
-                isOpen ? "-translate-y-[8px] -rotate-45" : ""
-              }`}
-            />
-          </span>
-        </button>
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-label="Toggle menu"
+            aria-expanded={isOpen}
+            onClick={() => setIsOpen((current) => !current)}
+          >
+            <span className="sr-only">Menu</span>
+            <span className="nav-toggle-bars" data-open={isOpen}>
+              <span />
+              <span />
+              <span />
+            </span>
+          </button>
 
-        <ul className="hidden items-baseline gap-9 md:flex">
-          {navLinks.map((link) => (
-            <li key={link.label}>
-              <a
-                href={link.href}
-                className="font-inter text-[20px] font-normal leading-none tracking-[-0.01em] text-[#C04F36] transition-opacity hover:opacity-80 focus-visible:opacity-80 md:text-[21px]"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      {isOpen && (
-        <div className="border-t border-black/10 bg-white px-6 pb-6 pt-5 md:hidden">
-          <ul className="flex flex-col gap-5 text-[20px] font-normal">
+          <ul className="nav-pill hidden lg:flex">
             {navLinks.map((link) => (
               <li key={link.label}>
-                <a
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="font-inter block leading-snug tracking-[-0.01em] text-[#C04F36] transition-opacity hover:opacity-80"
-                >
-                  {link.label}
-                </a>
+                {link.to.startsWith("/#") ? (
+                  <a href={link.to} className={`nav-link${workIsCurrent ? " nav-link-active" : ""}`} aria-current={workIsCurrent ? "page" : undefined}>
+                    {link.label}
+                  </a>
+                ) : (
+                  <NavLink
+                    to={link.to}
+                    className={({ isActive }) => `nav-link${isActive ? " nav-link-active" : ""}`}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {link.label}
+                  </NavLink>
+                )}
               </li>
             ))}
           </ul>
+
+          <MailLink className="nav-email-button hidden lg:flex" aria-label="Email Marlee">
+            ✉️
+          </MailLink>
+        </div>
+      </nav>
+
+      {isOpen && (
+        <div className="nav-mobile">
+          <ul>
+            {navLinks.map((link) => (
+              <li key={link.label}>
+                {link.to.startsWith("/#") ? (
+                  <a
+                    href={link.to}
+                    className={`nav-link${workIsCurrent ? " nav-link-active" : ""}`}
+                    aria-current={workIsCurrent ? "page" : undefined}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {link.label}
+                  </a>
+                ) : (
+                  <NavLink
+                    to={link.to}
+                    className={({ isActive }) => `nav-link${isActive ? " nav-link-active" : ""}`}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {link.label}
+                  </NavLink>
+                )}
+              </li>
+            ))}
+            <li>
+              <MailLink className="nav-link" onClick={() => setIsOpen(false)}>
+                Email
+              </MailLink>
+            </li>
+          </ul>
         </div>
       )}
+      <SectionRule />
     </header>
   );
 }

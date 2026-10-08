@@ -1,13 +1,24 @@
 import { projects } from "../data/projects";
 import ProjectCard from "./ProjectCard";
+import ToolGrid from "./ToolGrid";
+
+const [pointsRecovery, spinWin, digitalMenu, narrativeBox] = projects;
 
 function ProjectGrid() {
   return (
-    <section id="work" className="pb-24 md:pb-32">
-      <div className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 md:gap-y-20">
-        {projects.map((project, index) => (
-          <ProjectCard key={project.title} project={project} index={index} />
-        ))}
+    <section id="work" className="bento-grid">
+      <ProjectCard project={pointsRecovery} />
+
+      <div className="bento-work-columns">
+        <div className="bento-col-left">
+          <ToolGrid />
+          <ProjectCard project={digitalMenu} />
+        </div>
+
+        <div className="bento-col-right">
+          <ProjectCard project={spinWin} />
+          <ProjectCard project={narrativeBox} />
+        </div>
       </div>
     </section>
   );

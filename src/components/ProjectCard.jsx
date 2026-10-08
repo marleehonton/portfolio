@@ -1,39 +1,135 @@
-function getTilt(index) {
-  const tilts = [-0.9, 0.8, -0.55, 0.65, -0.35, 0.45];
-  return tilts[index % tilts.length];
+import { Badge, BodyText, DisplayText, Panel } from "../design-system";
+import useScrollEntrance from "../hooks/useScrollEntrance";
+
+const layoutClasses = {
+  full: "project-tile-full",
+  spin: "project-tile-spin",
+  digital: "project-tile-digital",
+  narrative: "project-tile-narrative"
+};
+
+const copyClasses = {
+  left: "project-tile-copy-left",
+  "left-top": "project-tile-copy-left-top",
+  "right-bottom": "project-tile-copy-right-bottom",
+  "right-top": "project-tile-copy-right-top"
+};
+
+const splitLayouts = new Set(["full", "spin", "narrative"]);
+
+const PHONE_IMAGE_WIDTH = 886;
+const PHONE_IMAGE_HEIGHT = 1853;
+
+function phoneSrc(src) {
+  return src;
 }
 
-function ProjectCard({ project, index }) {
-  const tilt = getTilt(index);
-  const href = project.href || "#";
+function ProjectCopy({ project, title, isSplit = false }) {
+  const isNarrative = project.layout === "narrative";
 
   return (
-    <article
-      className="figjam-card group overflow-hidden rounded-[16px] border border-black/10 bg-white p-3"
-      style={{ "--figjam-tilt": `${tilt}deg` }}
-    >
-      <a href={href} className="block">
-        <div className="overflow-hidden rounded-[14px] bg-[#f6f2eb]">
+    <div className={`project-tile-content${isNarrative ? " project-tile-content-wide" : ""}`}>
+      {project.badge ? <Badge className="whitespace-nowrap">{project.badge}</Badge> : null}
+      <DisplayText as="h2" size={isSplit ? "lg" : "sm"}>
+        {title}
+      </DisplayText>
+      <BodyText size="body">{project.description}</BodyText>
+    </div>
+  );
+}
+
+function ProjectMedia({ project }) {
+  if (project.images) {
+    return (
+      <div className="project-tile-phones">
+        {project.images.map((image) => (
           <img
-            src={project.image}
-            alt={project.title}
-            className="h-[280px] w-full object-cover transition duration-500 ease-out group-hover:scale-[1.03] group-hover:opacity-90 md:h-[340px]"
+            key={image.src}
+            src={phoneSrc(image.src)}
+            srcSet={image.srcSet}
+            width={image.width || PHONE_IMAGE_WIDTH}
+            height={image.height || PHONE_IMAGE_HEIGHT}
+            alt=""
+            className="project-tile-phone-image"
             loading="lazy"
+            decoding="async"
           />
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={project.image}
+      alt=""
+      className={
+        project.layout === "narrative"
+          ? "project-tile-narrative-image"
+          : project.mediaClass || "project-tile-media"
+      }
+      loading="lazy"
+    />
+  );
+}
+
+function ProjectCard({ project }) {
+  const { ref, isVisible } = useScrollEntrance();
+  const revealClass = `scroll-reveal${isVisible ? " is-visible" : ""}`;
+  const title = project.displayTitle || project.title;
+  const layoutClass = layoutClasses[project.layout] || layoutClasses.full;
+  const copyClass = copyClasses[project.copy] || copyClasses.left;
+  const isSplit = splitLayouts.has(project.layout);
+  const isNarrativeSplit = project.layout === "narrative";
+
+  if (project.layout === "digital") {
+    return (
+      <Panel as="a" href={project.href} ref={ref} className={`project-tile project-tile-digital group ${revealClass}`}>
+        <div className="project-tile-digital-copy">
+          <ProjectCopy project={project} title={title} />
         </div>
-        <div className="px-1 pb-2 pt-6">
-          <p className="mb-3 text-[13px] font-bold uppercase tracking-[0.1em] text-[#C04F36] md:text-[14px]">
-            {project.category}
-          </p>
-          <h3 className="font-fraunces-soft text-[30px] font-semibold leading-tight tracking-[-0.02em] text-[#1d1d1f] md:text-[32px]">
-            {project.title}
-          </h3>
-          <p className="mt-3 max-w-xl text-[18px] font-normal leading-[1.6] text-[#424245]">
-            {project.description}
-          </p>
+        <div className="project-tile-digital-media" aria-hidden="true">
+          <ProjectMedia project={project} />
         </div>
-      </a>
-    </article>
+      </Panel>
+    );
+  }
+
+  if (isSplit) {
+    const copy = (
+      <div className="project-tile-split-copy">
+        <ProjectCopy project={project} title={title} isSplit={project.layout !== "narrative"} />
+      </div>
+    );
+    const media = (
+      <div className="project-tile-split-media" aria-hidden="true">
+        <ProjectMedia project={project} />
+      </div>
+    );
+
+    return (
+      <Panel
+        as="a"
+        href={project.href}
+        ref={ref}
+        className={`project-tile project-tile-split group ${revealClass} ${isNarrativeSplit ? "project-tile-split-reverse" : ""} ${layoutClass}`}
+      >
+        {copy}
+        {media}
+      </Panel>
+    );
+  }
+
+  return (
+    <Panel as="a" href={project.href} ref={ref} className={`project-tile group ${revealClass} ${layoutClass}`}>
+      <div className="project-tile-visual" aria-hidden="true">
+        <ProjectMedia project={project} />
+      </div>
+
+      <div className={`project-tile-copy ${copyClass}`}>
+        <ProjectCopy project={project} title={title} />
+      </div>
+    </Panel>
   );
 }
 

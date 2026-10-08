@@ -104,18 +104,8 @@ function EngagementGapStackedChart() {
   const tickY = baseline + 18;
 
   return (
-    <figure className="mt-7 overflow-hidden rounded-2xl border border-black/10 bg-white p-4 md:p-6">
-      <div className="mb-4 md:mb-5">
-        <h3 className="font-fraunces-soft text-[22px] font-semibold tracking-[-0.02em] text-[#111111] md:text-[26px]">
-          Bridging the Conversion Gap
-        </h3>
-        <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-[#424245] md:text-[16px]">
-          A cohort analysis revealed an engagement plateau in the core scanning loop. We were seeing
-          high app-open frequency but a stagnation in task completion, suggesting that the effort to
-          earn ratio wasn&apos;t resonating with our core users.
-        </p>
-      </div>
-
+    <figure className="case-study-figure">
+      <div className="rounded-[1.75rem] bg-white px-4 py-5 md:px-6 md:py-6">
       <div className="relative w-full [&_svg]:h-auto [&_svg]:max-h-[min(52vh,420px)] [&_svg]:w-full">
         <svg
           viewBox={`0 0 ${w} ${h}`}
@@ -124,7 +114,7 @@ function EngagementGapStackedChart() {
           role="img"
           aria-labelledby="chart-title chart-desc"
         >
-          <title id="chart-title">Bridging the Conversion Gap — stacked area by day</title>
+          <title id="chart-title">Bridging the Conversion Gap - stacked area by day</title>
           <desc id="chart-desc">
             Cohort view: scanning receipts versus active but not scanning across days one through
             seven of the week.
@@ -187,7 +177,7 @@ function EngagementGapStackedChart() {
         </svg>
       </div>
 
-      <figcaption className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-black/10 pt-4 text-[13px] text-[#424245]">
+      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-black/10 pt-4 text-caption text-text-secondary">
         <span className="inline-flex items-center gap-2">
           <span className="h-3 w-3 rounded-sm bg-[#1d1d1f]" aria-hidden />
           <span className="font-inter font-medium">Scanning receipts</span>
@@ -200,7 +190,8 @@ function EngagementGapStackedChart() {
           />
           <span className="font-inter font-medium">Active but not scanning</span>
         </span>
-      </figcaption>
+      </div>
+      </div>
     </figure>
   );
 }
