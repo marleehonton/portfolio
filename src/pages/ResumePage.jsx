@@ -59,26 +59,25 @@ const personSchema = {
       "@type": "EducationalOrganization",
       name: "Northeastern University",
       address: { "@type": "PostalAddress", addressLocality: "Boston", addressRegion: "MA" }
-    },
-    {
-      "@type": "EducationalOrganization",
-      name: "DesignLab UX Academy"
     }
   ],
   knowsAbout: [
-    "Product strategy",
+    "End-to-end growth design",
+    "Activation and onboarding",
+    "Habit formation and retention loops",
+    "Gamification and engagement mechanics",
+    "Funnel and cohort analysis",
+    "Hypothesis-driven experimentation",
     "Systems thinking",
     "Behavioral design",
-    "Gamification",
-    "Narrative design",
-    "Cross-functional collaboration",
-    "Design mentorship",
-    "Agile methodologies",
-    "Data-informed design",
     "Service blueprinting",
-    "Rapid prototyping",
-    "Figma",
-    "UX research"
+    "Executive storytelling",
+    "Cross-functional alignment",
+    "Design mentorship",
+    "Design systems",
+    "High-craft UI and motion design",
+    "Rapid code prototyping",
+    "Narrative and game design"
   ]
 };
 
@@ -185,24 +184,27 @@ function ResumePage() {
               </header>
               <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-body print:mt-2 print:text-[11pt] print:text-black print:leading-snug">
                 <li>
-                  Champion human-centered design within an agile environment, utilizing quantitative data
-                  and qualitative research to pivot strategies for core revenue-driving features, including
-                  the Points Recovery Experience (PRX), which recovered $5M+ in quarterly revenue and
-                  secured $10M+ in annual partner billing through ML-driven data monetization.
+                  Owned end-to-end growth across activation, onboarding, engagement, and retention flows,
+                  shaping habitual loops and gamified engagement mechanics using a propensity model to
+                  identify and activate key habit drivers within the first 7 days and beyond across a
+                  consumer platform of 13M+ active users.
                 </li>
                 <li>
-                  Shipped 10+ high-impact features by partnering with cross-functional teams of PMs, ML
-                  engineers, and developers; managed the lifecycle from early-stage discovery and
-                  wireframing to pixel-perfect delivery and post-launch iteration.
+                  Led through ambiguity by translating broad business and funnel problems into phased
+                  roadmaps and hypothesis-driven A/B experiments - including the ML-backed Points Recovery
+                  Experience (PRX), which recovered $5M+ in quarterly revenue and secured $10M+ in annual
+                  partner billing.
                 </li>
                 <li>
-                  Elevated design craft and UI standards across the organization by utilizing motion design,
-                  haptics, and advanced prototyping to create industry-leading moments of delight.
+                  Built high-fidelity, functional prototypes with real data using Cursor and Claude Code to
+                  test concepts early and de-risk complex bets, while raising the visual, motion, and
+                  interaction bar through reusable components and patterns that scaled across teams.
                 </li>
                 <li>
-                  Mentor and guide junior and mid-level designers, providing actionable feedback during
-                  design crits, establishing best practices for Figma file hygiene, and helping the team
-                  navigate complex stakeholder environments.
+                  Partnered with Product, Engineering, Data Science, and ML leadership to align rapid
+                  experimentation with long-term product direction - synthesizing user behavior and
+                  experiment data into compelling executive narratives while mentoring junior and mid-level
+                  designers.
                 </li>
               </ul>
             </section>
@@ -218,22 +220,13 @@ function ResumePage() {
               </header>
               <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-body print:mt-2 print:text-[11pt] print:text-black print:leading-snug">
                 <li>
-                  Implemented strategic solutions and human-centered design resulting in retention of three
-                  Fortune 500 company clients that brought in over $15M in yearly revenue.
+                  Designed strategic, data-informed B2B and B2C experiences that drove account retention
+                  across three Fortune 500 clients generating $15M+ in annual revenue.
                 </li>
                 <li>
-                  Collaborated with an agile team of 30 that included product designers, engineers, project
-                  managers, marketing, and company stakeholders to generate ideas, map user flows, and lead
-                  creation of low- to high-fidelity visual design mockups, wireframes, sketches, prototypes,
-                  and pixel-perfect products.
-                </li>
-                <li>
-                  Advocated for end-user experience to ship over 25 B2B and B2C products and features that
-                  meet user needs.
-                </li>
-                <li>
-                  Prioritized visual design and developed strategies based on user research, including
-                  quantitative and qualitative data-driven testing, current trends, and competitor analysis.
+                  Partnered within a 30-person cross-functional organization across Product, Engineering, and
+                  Marketing to diagnose user friction through quantitative and qualitative testing and ship
+                  25+ end-to-end products and features.
                 </li>
               </ul>
             </section>
@@ -249,17 +242,11 @@ function ResumePage() {
               </header>
               <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-body print:mt-2 print:text-[11pt] print:text-black print:leading-snug">
                 <li>
-                  Created an award-winning physical at-home game and immersive experience from start to
-                  finish in three months.
+                  Led end-to-end creative and systems direction from open-ended briefs to shipped
+                  multi-channel experiences and playable games for 600+ participants and brand partners
+                  including LEGO, Amazon Prime, and Roguelike Tavern (featured in the LA Times and NBC Los
+                  Angeles).
                 </li>
-                <li>
-                  Over 600 players traversed the narrative experience through letters, audio, found objects,
-                  and puzzles.
-                </li>
-                <li>
-                  Designed brand experiences for clients such as LEGO, Amazon Prime, and Roguelike Tavern.
-                </li>
-                <li>Featured in the LA Times, NBC Los Angeles, and more.</li>
               </ul>
             </section>
           </div>
@@ -269,53 +256,31 @@ function ResumePage() {
           <h2 className="text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] text-ink print:text-[13pt] print:text-black md:text-[1.875rem]">
             Skills
           </h2>
-          <ul className="mt-6 grid list-none gap-2 text-base leading-snug text-body sm:grid-cols-2 print:mt-3 print:columns-2 print:text-[11pt] print:text-black">
-            {[
-              "Product strategy",
-              "Systems thinking",
-              "Behavioral design",
-              "Gamification",
-              "Narrative design",
-              "Cross-functional collaboration",
-              "Design mentorship",
-              "Agile & lean methodologies",
-              "Data-informed design",
-              "Service blueprinting",
-              "Rapid prototyping",
-              "Vibe coding",
-              "Game design"
-            ].map((skill) => (
-              <li
-                key={skill}
-                className="relative pl-4 before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-body print:before:bg-black"
-              >
-                {skill}
-              </li>
-            ))}
-          </ul>
-
-          <h3 className="mt-10 font-serif text-lg font-semibold tracking-[-0.02em] text-ink print:mt-6 print:text-[12pt] print:text-black">
-            Tools
-          </h3>
-          <ul className="mt-4 flex list-none flex-wrap gap-x-4 gap-y-2 text-base text-body print:mt-2 print:text-[11pt] print:text-black">
-            {[
-              "Figma",
-              "FigJam",
-              "Figma Make",
-              "Cursor",
-              "Claude",
-              "Miro",
-              "Jira",
-              "Asana",
-              "Confluence",
-              "Notion",
-              "Hex",
-              "Eppo",
-              "UserTesting"
-            ].map((tool) => (
-              <li key={tool}>{tool}</li>
-            ))}
-          </ul>
+          <dl className="mt-6 space-y-6 text-base leading-relaxed text-body print:mt-3 print:space-y-3 print:text-[11pt] print:text-black">
+            <div>
+              <dt className="font-serif text-[17px] font-semibold text-ink print:text-[11pt] print:text-black">Growth & Product Strategy</dt>
+              <dd className="mt-1">
+                End-to-End Growth Design, Activation & Onboarding, Habit Formation & Retention Loops,
+                Gamification & Engagement Mechanics, Funnel & Cohort Analysis, Hypothesis-Driven
+                Experimentation (A/B Testing), Systems Thinking, Behavioral Design, Service Blueprinting
+              </dd>
+            </div>
+            <div>
+              <dt className="font-serif text-[17px] font-semibold text-ink print:text-[11pt] print:text-black">Leadership & Execution</dt>
+              <dd className="mt-1">
+                Executive Storytelling, Cross-Functional Alignment (PM, Eng, Data Science, ML), Design
+                Mentorship, Design Systems & Reusable Patterns, High-Craft UI & Motion Design, Rapid Code
+                Prototyping, Narrative & Game Design
+              </dd>
+            </div>
+            <div>
+              <dt className="font-serif text-[17px] font-semibold text-ink print:text-[11pt] print:text-black">Tools</dt>
+              <dd className="mt-1">
+                Figma, FigJam, Figma Make, Cursor, Claude, Miro, Jira, Asana, Confluence, Notion, Hex, Eppo,
+                UserTesting
+              </dd>
+            </div>
+          </dl>
         </section>
 
         <section id="education" className="py-10 print:py-4">
@@ -330,16 +295,8 @@ function ResumePage() {
               <p className="mt-1 text-[15px] text-muted print:text-[11pt] print:text-black">
                 Boston, MA
               </p>
-              <p className="mt-2 font-medium text-ink print:text-black">
-                Bachelor of Arts, Theatre · May 2012 · Magna cum laude
-              </p>
-            </section>
-            <section aria-labelledby="edu-designlab">
-              <h3 id="edu-designlab" className="font-serif text-[17px] font-semibold text-ink print:text-[11pt] print:text-black">
-                DesignLab - UX Academy
-              </h3>
               <p className="mt-2 text-[15px] text-muted print:text-[11pt] print:text-black">
-                March 2019
+                Bachelor of Arts, Theatre · May 2012 · Magna cum laude
               </p>
             </section>
           </div>
