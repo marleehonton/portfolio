@@ -46,9 +46,9 @@ const personSchema = {
   name: "Marlee Delia Honton",
   alternateName: "Marlee Honton",
   url: "https://marleehonton.com",
-  jobTitle: "Lead Product Designer",
+  jobTitle: "Staff Product Designer",
   description:
-    "Lead Product Designer specializing in human-centered design, gamification, and data-informed product strategy.",
+    "Staff Product Designer specializing in human-centered design, gamification, and data-informed product strategy.",
   worksFor: {
     "@type": "Organization",
     name: "Fetch Rewards",
@@ -83,9 +83,9 @@ const personSchema = {
 
 const jobPostingSchema = {
   "@type": "JobPosting",
-  title: "Lead Product Designer",
+  title: "Staff Product Designer",
   description:
-    "Lead Product Designer role: human-centered design for revenue-driving product experiences, cross-functional partnership with PMs and engineers, and design systems leadership. Representative of current professional experience; see resume for full history.",
+    "Staff Product Designer role: human-centered design for revenue-driving product experiences, cross-functional partnership with PMs and engineers, and design systems leadership. Representative of current professional experience; see resume for full history.",
   datePosted: "2021-04-01",
   employmentType: "FULL_TIME",
   hiringOrganization: {
@@ -121,7 +121,7 @@ function ResumePage() {
     const previousContent = meta.getAttribute("content") || "";
     meta.setAttribute(
       "content",
-      "Resume for Marlee Honton - Lead Product Designer with experience at Fetch Rewards, EAT Club, and Shine On Collective."
+      "Resume for Marlee Honton - Staff Product Designer with experience at Fetch Rewards, EAT Club by Compass Group, and Shine On Collective."
     );
     return () => {
       document.title = previousTitle;
@@ -176,7 +176,7 @@ function ResumePage() {
             <section aria-labelledby="job-fetch">
               <header className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-4">
                 <h3 id="job-fetch" className="font-serif text-[17px] font-semibold text-ink print:text-[11pt] print:text-black">
-                  Lead Product Designer
+                  Staff Product Designer
                 </h3>
                 <p className="text-[13px] font-medium uppercase tracking-[0.06em] text-muted print:text-[9pt] print:text-black">
                   Fetch Rewards · April 2021 – Present
@@ -215,7 +215,7 @@ function ResumePage() {
                   Product Designer
                 </h3>
                 <p className="text-[13px] font-medium uppercase tracking-[0.06em] text-muted print:text-[9pt] print:text-black">
-                  EAT Club · January 2019 – April 2021
+                  EAT Club by Compass Group · January 2019 – April 2021
                 </p>
               </header>
               <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-body print:mt-2 print:text-[11pt] print:text-black print:leading-snug">
