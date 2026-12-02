@@ -11,7 +11,7 @@ function AboutPage() {
       <div className="about-grid">
         <div className="about-copy">
           <p>
-            I&apos;m a Los Angeles based Lead Product Designer currently at{" "}
+            I&apos;m a Los Angeles based Staff Product Designer currently at{" "}
             <a
               href="https://fetch.com/"
               target="_blank"
